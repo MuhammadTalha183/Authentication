@@ -6,3 +6,4 @@ const errorMiddleware = (err, req, res, next) => {
         success: false,
         message: message });
 }
+export default errorMiddleware;
