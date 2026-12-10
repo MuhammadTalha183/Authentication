@@ -1,15 +1,17 @@
-import User from '../models/userModel.js';
+import User from '../models/user.model.js';
 import bcrypt from 'bcrypt';
 import { v4 as uuidv4 } from 'uuid';
 import {sendEmailOTP} from '../service/sendEmail.js';
 const signup = async (req, res, next)=>{
     const body = req.body;
 
-    const query =$or [ {
-        email: body.email
-    }, {    
-        username: body.username
-    }]
+   const query = {
+     $or : [
+        {email:body.email},
+        {username:body.username}
+     ]
+    }
+
 
     try {
         if(!body.email || !body.password || !body.username){
@@ -23,7 +25,7 @@ const signup = async (req, res, next)=>{
 
     const userData = new User(body)
     const otpExpiry = Date.now() + 60000
-    const opt = uuidv4().slice(0,4)
+    const otp = uuidv4().slice(0,4)
     const hashpassword = await bcrypt.hash(body.password, 10)
     userData.password = hashpassword
     User.otp = otp
@@ -46,3 +48,4 @@ const signup = async (req, res, next)=>{
     }
 
 }
+export default signup;
