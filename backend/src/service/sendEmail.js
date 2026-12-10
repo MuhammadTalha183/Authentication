@@ -28,4 +28,4 @@ async function sendEmailOTP (mail,otp) {
         throw `Error sending opt to ${mail} via emal : ${error }`
     }
 }
-export {sendEmailOTP}
+export default sendEmailOTP

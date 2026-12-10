@@ -1,7 +1,7 @@
 import User from '../models/user.model.js';
 import bcrypt from 'bcrypt';
 import { v4 as uuidv4 } from 'uuid';
-import {sendEmailOTP} from '../service/sendEmail.js';
+import sendEmailOTP from '../service/sendEmail.js';
 const signup = async (req, res, next)=>{
     const body = req.body;
 
@@ -38,7 +38,7 @@ const signup = async (req, res, next)=>{
     console.log("OTP sent to email", returnSendOtp)
     
 
-    return res.status(200).json({
+    return res.status(201).json({
         success: true,
         message: "User created successfully",
         data: userData
